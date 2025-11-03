@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Family Language Hub | Supporting Speaking and Listening</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #333;
+      line-height: 1.6;
+    }
+    
+    header {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      color: white;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      animation: slideDown 0.5s ease-out;
+    }
+    
+    @keyframes slideDown {
+      from {
+        transform: translateY(-100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+    
+    header h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    }
+    
+    header p {
+      font-size: 1.1rem;
+      opacity: 0.95;
+      margin-bottom: 1rem;
+    }
+    
+    nav {
+      margin-top: 1rem;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    
+    nav a {
+      color: white;
+      padding: 0.6rem 1.2rem;
+      text-decoration: none;
+      font-weight: 500;
+      border-radius: 25px;
+      background: rgba(255, 255, 255, 0.15);
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+    
+    main {
+      max-width: 1000px;
+      margin: 3rem auto;
+      padding: 0 1.5rem 3rem;
+    }
+    
+    section {
+      background: white;
+      margin-bottom: 2rem;
+      padding: 2.5rem;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+      animation: fadeInUp 0.6s ease-out backwards;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    section:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+    }
+    
+    section:nth-child(1) { animation-delay: 0.1s; }
+    section:nth-child(2) { animation-delay: 0.2s; }
+    section:nth-child(3) { animation-delay: 0.3s; }
+    section:nth-child(4) { animation-delay: 0.4s; }
+    section:nth-child(5) { animation-delay: 0.5s; }
+    section:nth-child(6) { animation-delay: 0.6s; }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    h2 {
+      color: #667eea;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 3px solid #667eea;
+      display: inline-block;
+    }
+    
+    h3 {
+      color: #764ba2;
+      font-size: 1.4rem;
+      margin: 1.5rem 0 0.8rem;
+    }
+    
+    p {
+      margin-bottom: 1rem;
+      font-size: 1.05rem;
+      color: #555;
+    }
+    
+    ul {
+      margin-left: 1.5rem;
+      margin-bottom: 1rem;
+    }
+    
+    li {
+      margin-bottom: 0.8rem;
+      color: #555;
+      padding-left: 0.5rem;
+    }
+    
+    li strong {
+      color: #667eea;
+    }
+    
+    img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 15px;
+      margin: 1.5rem 0;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s ease;
+    }
+    
+    img:hover {
+      transform: scale(1.02);
+    }
+    
+    .tip {
+      background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+      padding: 1.5rem;
+      border-left: 5px solid #667eea;
+      margin: 1.5rem 0;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .tip::before {
+      content: "💡";
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 3rem;
+      opacity: 0.2;
+    }
+    
+    .tip strong {
+      color: #667eea;
+      font-size: 1.1rem;
+    }
+    
+    .highlight-box {
+      background: linear-gradient(135deg, #fff5f5 0%, #ffe5e5 100%);
+      padding: 1.5rem;
+      border-left: 5px solid #f56565;
+      margin: 1.5rem 0;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(245, 101, 101, 0.1);
+    }
+    
+    .highlight-box strong {
+      color: #c53030;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: rgba(255, 255, 255, 0.95);
+      font-size: 0.95rem;
+      color: #666;
+      margin-top: 2rem;
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .age-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    
+    .age-card {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      color: white;
+      padding: 1.5rem;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s ease;
+    }
+    
+    .age-card:nth-child(2) {
+      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    }
+    
+    .age-card:nth-child(3) {
+      background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    }
+    
+    .age-card:hover {
+      transform: translateY(-8px) scale(1.02);
+    }
+    
+    .age-card h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1.3rem;
+      color: white;
+    }
+    
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    
+    .activity-card {
+      background: #f8f9fa;
+      padding: 1.5rem;
+      border-radius: 12px;
+      border: 2px solid #e9ecef;
+      transition: all 0.3s ease;
+    }
+    
+    .activity-card:hover {
+      border-color: #667eea;
+      background: #f0f4ff;
+      transform: translateY(-3px);
+    }
+    
+    .activity-card strong {
+      display: block;
+      color: #667eea;
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .domain-section {
+      background: #f8f9fa;
+      padding: 1.5rem;
+      border-radius: 12px;
+      margin: 1.5rem 0;
+      border-left: 4px solid #667eea;
+    }
+    
+    .interaction-examples {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    
+    .interaction-card {
+      background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .interaction-card h4 {
+      color: #c53030;
+      margin-bottom: 0.5rem;
+    }
+    
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 1.8rem;
+      }
+      
+      section {
+        padding: 1.5rem;
+      }
+      
+      h2 {
+        font-size: 1.5rem;
+      }
+      
+      .age-cards, .activity-grid, .interaction-examples {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .scroll-indicator {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      background: rgba(102, 126, 234, 0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s ease;
+      z-index: 99;
+    }
+    
+    .scroll-indicator:hover {
+      background: rgba(102, 126, 234, 1);
+      transform: translateY(-5px);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Family Language Hub</h1>
+    <p>Empowering families to nurture children's communication skills</p>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#domains">Speaking & Listening</a>
+      <a href="#development">Development</a>
+      <a href="#interactions">Adult-Child Interactions</a>
+      <a href="#homelearning">Home Learning</a>
+      <a href="#resources">Resources</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home">
+      <h2>Welcome to the Family Language Hub</h2>
+      <p>
+        Welcome! This website is designed especially for families who want to support their children's speaking and listening development. 
+        Language is the foundation for all learning—it helps children express their thoughts, build relationships, understand the world, 
+        and succeed in school and life.
+      </p>
+      <img src="https://images.unsplash.com/photo-1596495577886-d920f1fb7238" alt="Family reading together" />
+      <p>
+        Every conversation, story, song, and interaction you share with your child is building their communication skills. 
+        This site brings together research and practical advice to help you create a rich language environment at home, 
+        celebrating your family's unique culture and home language along the way.
+      </p>
+      <div class="highlight-box">
+        <strong>What You'll Find Here:</strong>
+        <p>Information about how children develop speaking and listening skills, practical activities you can do at home, 
+        tips for meaningful conversations, and ways to create a language-rich environment that honors your family's culture and languages.</p>
+      </div>
+    </section>
+
+    <section id="domains">
+      <h2>Key Domains of Speaking and Listening</h2>
+      <p>
+        Speaking and listening involve several interconnected skills that work together to help children communicate effectively. 
+        Understanding these domains can help you recognize and support your child's progress.
+      </p>
+      
+      <div class="domain-section">
+        <h3>🗣️ Speaking (Expressive Language)</h3>
+        <p><strong>Vocabulary:</strong> The words children know and use to express themselves</p>
+        <p><strong>Grammar and Sentence Structure:</strong> How children put words together to make meaning</p>
+        <p><strong>Pronunciation:</strong> How clearly children say sounds and words</p>
+        <p><strong>Storytelling:</strong> The ability to share ideas, experiences, and narratives</p>
+      </div>
+      
+      <div class="domain-section">
+        <h3>👂 Listening (Receptive Language)</h3>
+        <p><strong>Understanding:</strong> Making sense of what others say</p>
+        <p><strong>Following Instructions:</strong> Listening and responding to directions</p>
+        <p><strong>Attention and Focus:</strong> Concentrating on spoken language</p>
+        <p><strong>Social Listening:</strong> Understanding tone, emotion, and social cues in conversation</p>
+      </div>
+      
+      <div class="tip">
+        <strong>Why This Matters:</strong> Speaking and listening skills help children make friends, express their feelings, 
+        ask questions, solve problems, and learn in school. Strong communication skills build confidence and support success 
+        in reading, writing, and all areas of learning.
+      </div>
+    </section>
+
+    <section id="development">
+      <h2>Developmental Progressions in Speaking and Listening</h2>
+      <p>
+        Every child develops at their own pace, influenced by their environment, experiences, and individual strengths. 
+        These progressions offer a general guide to typical development, but remember—there's a wide range of what's "normal."
+      </p>
+      
+      <div class="age-cards">
+        <div class="age-card">
+          <h3>0–2 years</h3>
+          <p><strong>Speaking:</strong> Cooing, babbling, first words (around 12 months), two-word phrases (around 18-24 months)</p>
+          <p><strong>Listening:</strong> Responding to voices, turning towards sounds, understanding simple words and instructions like "no" and "come here"</p>
+        </div>
+        <div class="age-card">
+          <h3>2–4 years</h3>
+          <p><strong>Speaking:</strong> Vocabulary grows rapidly (50+ words by age 2, hundreds by age 4), forming 3-4 word sentences, asking "why" questions, telling simple stories</p>
+          <p><strong>Listening:</strong> Following two-step instructions, understanding longer sentences, enjoying stories and songs, beginning to take turns in conversation</p>
+        </div>
+        <div class="age-card">
+          <h3>4–6 years</h3>
+          <p><strong>Speaking:</strong> Using complex sentences, explaining ideas, telling detailed stories, using language creatively in play, pronunciation becoming clearer</p>
+          <p><strong>Listening:</strong> Understanding complex instructions, listening to longer stories, engaging in extended conversations, understanding jokes and humor</p>
+        </div>
+      </div>
+      
+      <div class="highlight-box">
+        <strong>Supporting Children Who Are Learning English as an Additional Language:</strong>
+        <p>If your family speaks a language other than English at home, that's a wonderful strength! Research shows that children who 
+        are bilingual or multilingual develop strong thinking skills and cultural awareness. Continue speaking your home language—it 
+        supports your child's identity and makes learning English easier, not harder. The skills learned in one language transfer to others.</p>
+      </div>
+      
+      <div class="tip">
+        <strong>Remember:</strong> Every child's language journey is unique. Some children talk early, others take their time. 
+        Both paths are normal! If you have concerns about your child's development, speak with your child's educator, doctor, 
+        or a speech pathologist for guidance.
+      </div>
+    </section>
+
+    <section id="interactions">
+      <h2>The Power of Adult-Child Interactions</h2>
+      <p>
+        The quality of conversations between adults and children is one of the most powerful factors in language development. 
+        Your everyday interactions—during meals, play, routines, and activities—shape how your child learns to communicate.
+      </p>
+      
+      <h3>What Makes Interactions Effective?</h3>
+      
+      <div class="interaction-examples">
+        <div class="interaction-card">
+          <h4>Back-and-Forth Conversations</h4>
+          <p>Take turns speaking and listening, like a game of catch with words. Respond to what your child says and give them time to respond to you.</p>
+        </div>
+        
+        <div class="interaction-card">
+          <h4>Follow Your Child's Lead</h4>
+          <p>Talk about what your child is interested in. If they point at a bird, talk about the bird—its color, sounds, where it's going.</p>
+        </div>
+        
+        <div class="interaction-card">
+          <h4>Expand and Extend</h4>
+          <p>When your child says "car," you might say "Yes, that's a big red car!" This adds new words and shows correct grammar naturally.</p>
+        </div>
+        
+        <div class="interaction-card">
+          <h4>Ask Open-Ended Questions</h4>
+          <p>Instead of "Is that a dog?" try "What do you think the dog is doing?" This encourages longer, more thoughtful responses.</p>
+        </div>
+        
+        <div class="interaction-card">
+          <h4>Listen Actively</h4>
+          <p>Get down to your child's level, make eye contact, and really listen. Show you value what they say by responding thoughtfully.</p>
+        </div>
+        
+        <div class="interaction-card">
+          <h4>Describe and Narrate</h4>
+          <p>Talk about what you're doing together: "I'm pouring the water. It's cold! Now we're stirring." This builds vocabulary naturally.</p>
+        </div>
+      </div>
+      
+      <div class="tip">
+        <strong>Quality Over Quantity:</strong> It's not about talking constantly—it's about meaningful, responsive interactions 
+        where your child feels heard and engaged. Even a few minutes of focused conversation each day makes a big difference.
+      </div>
+    </section>
+
+    <section id="homelearning">
+      <h2>Creating an Effective Home Learning Environment</h2>
+      <p>
+        Your home is your child's first classroom, and you are their most important teacher. Creating a language-rich environment 
+        doesn't require expensive resources—it's about intentional, everyday practices that value communication and learning.
+      </p>
+      
+      <h3>Characteristics of Language-Rich Homes:</h3>
+      <ul>
+        <li><strong>Conversation is valued:</strong> Make time for unhurried talk. Turn off screens during meals and activities to create space for conversation.</li>
+        <li><strong>Books are everywhere:</strong> Have books accessible throughout your home. Visit libraries regularly. Reading together daily builds vocabulary and love of learning.</li>
+        <li><strong>Questions are encouraged:</strong> Welcome your child's curiosity. When they ask "why," explore the answer together. Ask them open-ended questions that encourage thinking.</li>
+        <li><strong>Home languages are celebrated:</strong> Use and honor your family's home language(s). Bilingualism is a cognitive and cultural gift that supports all learning.</li>
+        <li><strong>Play is recognized as learning:</strong> Pretend play, building blocks, art, and outdoor exploration all develop language through hands-on experience and imagination.</li>
+        <li><strong>Cultural stories and traditions are shared:</strong> Tell stories from your culture, sing traditional songs, share family histories. This builds identity, vocabulary, and narrative skills.</li>
+        <li><strong>Routines include language:</strong> Bath time, cooking, shopping, and bedtime are all opportunities for rich conversation and vocabulary building.</li>
+        <li><strong>Effort is praised:</strong> Celebrate attempts to communicate, not just perfect speech. Encouragement builds confidence!</li>
+      </ul>
+      
+      <h3>Practical Activities for Every Day:</h3>
+      <div class="activity-grid">
+        <div class="activity-card">
+          <strong>📚 Shared Reading</strong>
+          <p>Read together daily. Ask questions, make predictions, connect stories to your child's experiences. Let them "read" to you too!</p>
+        </div>
+        <div class="activity-card">
+          <strong>🎵 Songs and Rhymes</strong>
+          <p>Sing nursery rhymes, folk songs from your culture, or make up silly songs together. Rhythm and rhyme develop phonological awareness.</p>
+        </div>
+        <div class="activity-card">
+          <strong>💬 Cooking Together</strong>
+          <p>Name ingredients, describe textures and smells, follow recipe steps together. Cooking is full of rich vocabulary and sequencing practice.</p>
+        </div>
+        <div class="activity-card">
+          <strong>🎭 Pretend Play</strong>
+          <p>Play shop, house, doctor, or any imaginative scenario. Pretend play develops dialogue, storytelling, and perspective-taking.</p>
+        </div>
+        <div class="activity-card">
+          <strong>🌳 Nature Walks</strong>
+          <p>Explore outside together. Name what you see, describe sounds and sensations, wonder about how things work.</p>
+        </div>
+        <div class="activity-card">
+          <strong>🎨 Art and Building</strong>
+          <p>While your child creates, talk about colors, shapes, their ideas. Ask them to tell you about what they've made.</p>
+        </div>
+      </div>
+      
+      <div class="highlight-box">
+        <strong>Culturally Responsive Practice:</strong>
+        <p>Every family brings unique cultural knowledge, languages, and communication styles. Honor your family's ways of communicating, 
+        storytelling, and teaching. Research shows that children thrive when their home culture is respected and integrated into learning. 
+        Your cultural practices aren't separate from language development—they're central to it!</p>
+      </div>
+      
+      <div class="tip">
+        <strong>Remember:</strong> The most important ingredient in your child's language development is YOU. Your attention, 
+        conversation, and love create the foundation for all learning. Trust yourself—you know your child best!
+      </div>
+    </section>
+
+    <section id="resources">
+      <h2>Resources & References</h2>
+      <p>
+        This website was developed using research and evidence-based practices in early language development. 
+        Below are key references used to create this content (APA7 format):
+      </p>
+      
+      <h3>Academic References:</h3>
+      <ul>
+        <li>Department of Education. (2021). <em>Talking and listening: Early language learning guide for families</em>. Australian Government.</li>
+        <li>Tomblin, J. B., & Zhang, X. (2020). Language development and disorders. <em>Child Development Perspectives</em>, 14(2), 102–108. https://doi.org/10.1111/cdep.12366</li>
+        <li>Victorian Curriculum and Assessment Authority (VCAA). (2022). <em>Learning through play and talk</em>. Retrieved from https://www.vcaa.vic.edu.au</li>
+        <li>Hirsh-Pasek, K., Adamson, L. B., Bakeman, R., Owen, M. T., Golinkoff, R. M., Pace, A., Yust, P. K., & Suma, K. (2015). The contribution of early communication quality to low-income children's language success. <em>Psychological Science</em>, 26(7), 1071–1083. https://doi.org/10.1177/0956797615581493</li>
+        <li>Rowe, M. L. (2012). A longitudinal investigation of the role of quantity and quality of child-directed speech in vocabulary development. <em>Child Development</em>, 83(5), 1762–1774. https://doi.org/10.1111/j.1467-8624.2012.01805.x</li>
+      </ul>
+      
+      <h3>Support Services:</h3>
+      <p style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 2px solid #e9ecef;">
+        <strong>Need personalized support?</strong> Consider reaching out to:
+      </p>
+      <ul>
+        <li><strong>Speech Pathologists:</strong> Can assess and support children's communication development</li>
+        <li><strong>Early Childhood Educators:</strong> Offer guidance on age-appropriate activities and development</li>
+        <li><strong>Maternal and Child Health Nurses:</strong> Provide developmental monitoring and family support</li>
+        <li><strong>Multicultural Family Support Services:</strong> Offer culturally responsive guidance and resources</li>
+        <li><strong>Local Libraries:</strong> Provide free access to books, storytimes, and language programs</li>
+      </ul>
+      
+      <div class="tip">
+        <strong>A Note About This Website:</strong> The information provided here is for educational purposes and is based on 
+        current research in early childhood language development. Every child develops differently. If you have specific concerns 
+        about your child's development, please consult with qualified professionals.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2025 Family Language Hub | Created for ECE502 Assessment 1<br>
+    <small style="margin-top: 0.5rem; display: block; opacity: 0.8;">
+      Supporting every child's communication journey with culturally responsive, strengths-based approaches
+    </small>
+  </footer>
+  
+  <div class="scroll-indicator" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Scroll to top">
+    ↑
+  </div>
+</body>
+</html>
